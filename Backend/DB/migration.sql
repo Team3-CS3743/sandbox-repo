@@ -1,4 +1,5 @@
 CREATE SCHEMA IF NOT EXISTS SatelliteTrack;
+-- USE SatelliteTrack;
 CREATE TABLE IF EXISTS satellites;
 CREATE TABLE IF EXISTS orbit_data;
 CREATE TABLE IF EXISTS launches; 
@@ -12,8 +13,7 @@ CREATE TABLE satellites (
     sat_name VARCHAR(100),
     sat_type VARCHAR(10),
     payload_name VARCHAR(100),
-    sat_owner VARCHAR(10),
-    state_code VARCHAR(2) FOREIGN KEY NOT NULL,
+    sat_owner VARCHAR(10) FOREIGN KEY NOT NULL,
     oporbit VARCHAR(10)
 );
 
@@ -33,7 +33,7 @@ CREATE TABLE launches (
 CREATE TABLE launch_sites (
     site VARCHAR(10) PRIMARY KEY NOT NULL,
     u_code VARCHAR(10 NOT NULL), --U code might not be needed since repeates in data
-    state_code VARCHAR(2) FOREIGN KEY NOT NULL,
+    parent VARCHAR(12) FOREIGN KEY NOT NULL,
     short_name VARCHAR(50) NOT NULL,
     full_name VARCHAR(100),
     location_name VARCHAR(100),
@@ -41,7 +41,8 @@ CREATE TABLE launch_sites (
     latitude INT
 );
 
-CREATE TABLE state_codes (
-    state_code VARCHAR(2) PRIMARY KEY NOT NULL,
-    country_name VARCHAR(100) NOT NULL
+CREATE TABLE organizations(
+    state_code VARCHAR(15) PRIMARY KEY NOT NULL,
+    short_name_state VARCHAR(50) NOT NULL,
+    long_name_state VARCHAR(200) NOT NULL
 );
