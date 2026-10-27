@@ -1,47 +1,47 @@
-DROP TABLE IF EXISTS satellites;
-DROP TABLE IF EXISTS orbit_data;
-DROP TABLE IF EXISTS launches;
-DROP TABLE IF EXISTS launch_sites;
-DROP TABLE IF EXISTS state_codes;
-
+CREATE SCHEMA IF NOT EXISTS SatelliteTrack;
+CREATE TABLE IF EXISTS satellites;
+CREATE TABLE IF EXISTS orbit_data;
+CREATE TABLE IF EXISTS launches; 
+CREATE TABLE IF EXISTS launch_sites;
+CREATE TABLE IF EXISTS state_codes;
 CREATE TABLE satellites (
-    id VARCHAR(7) PRIMARY KEY,   -- satcat JCAT
-    norad_id INT FOREIGN KEY,
-    launch_tag VARCHAR(10), --
+    id VARCHAR(7) PRIMARY KEY NOT NULL,   -- satcat JCAT
+    norad_id INT FOREIGN KEY NOT NULL,
+    launch_tag VARCHAR(10) NOT NULL,
     piece VARCHAR(10),
     sat_name VARCHAR(100),
     sat_type VARCHAR(10),
     payload_name VARCHAR(100),
     sat_owner VARCHAR(10),
-    state_code VARCHAR(2) FOREIGN KEY,
-    oporbit VARCHAR(10),
+    state_code VARCHAR(2) FOREIGN KEY NOT NULL,
+    oporbit VARCHAR(10)
 );
 
 CREATE TABLE orbit_data (
     norad_id INT,
-    TLE1 VARCHAR(69),
-    TLE2 VARCHAR(69),
+    TLE1 VARCHAR(69) NOT NULL,
+    TLE2 VARCHAR(69) NOT NULL
 );
 
 CREATE TABLE launches (
-    norad_id INT PRIMARY KEY,
-    launch_sites VARCHAR(10) FOREIGN KEY,--
+    norad_id INT PRIMARY KEY NOT NULL,
+    launch_sites VARCHAR(10) FOREIGN KEY NOT NULL,--
     launch_date VARCHAR(12),
-    decay_date VARCHAR(12),
+    decay_date VARCHAR(12)
 );
 
 CREATE TABLE launch_sites (
-    site VARCHAR(10) PRIMARY KEY,
-    u_code VARCHAR(10) PRIMARY KEY,
-    state_code VARCHAR(2) FOREIGN KEY,
-    short_name VARCHAR(50),
+    site VARCHAR(10) PRIMARY KEY NOT NULL,
+    u_code VARCHAR(10 NOT NULL), --U code might not be needed since repeates in data
+    state_code VARCHAR(2) FOREIGN KEY NOT NULL,
+    short_name VARCHAR(50) NOT NULL,
     full_name VARCHAR(100),
     location_name VARCHAR(100),
     longitude INT,
-    latitude INT,
+    latitude INT
 );
 
 CREATE TABLE state_codes (
-    state_code VARCHAR(2),
-    country_name VARCHAR(100),
-)
+    state_code VARCHAR(2) PRIMARY KEY NOT NULL,
+    country_name VARCHAR(100) NOT NULL
+);
