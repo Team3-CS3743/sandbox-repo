@@ -1,5 +1,5 @@
 # Dev Applied
-backend/data
+backend/data/unprocessed
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
