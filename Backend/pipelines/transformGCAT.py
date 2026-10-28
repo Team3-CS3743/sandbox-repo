@@ -9,6 +9,9 @@ import pickle
 df_satcat = pd.read_csv('sandbox-repo/Backend/data/unprocessed/satcat.csv')
 # print(df_satcat.head())
 # print(df_satcat.count())
+
+df_satcat_object_col = df_satcat.select_dtypes(['object'])
+df_satcat[df_satcat_object_col.columns] = df_satcat_object_col.apply(lambda x: x.str.strip())
 df_satcat = df_satcat.drop(columns=['Name','Parent','Primary','SDate','Dest',
                                     'Manufacturer','Bus','Motor','Mass','MassFlag','DryMass','DryFlag',
                                     'TotMass','TotFlag','Length','LFlag','Diameter','DFlag','Span',
@@ -58,7 +61,8 @@ norad_id_nums.sort()
 print(norad_id_nums[0:10])
 
 norad_id_set = set(norad_id_nums)
-norad_id_match_satcat = df_satcat_2025_operational[df_satcat_2025_operational.index.isin(norad_id_set)] 
+norad_id_set = {str(x).strip() for x in norad_id_set}
+norad_id_match_satcat = df_satcat_2025_operational[df_satcat_2025_operational['Satcat'].isin(norad_id_set)] 
 print(len(norad_id_match_satcat))
 with open("sandbox-repo/Backend/data/processed/norad_id_match_satcat.txt", 'wb') as file_d:
     pickle.dump(norad_id_match_satcat, file_d)
