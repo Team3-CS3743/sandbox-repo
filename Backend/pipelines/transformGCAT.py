@@ -5,6 +5,10 @@ import matplotlib.pyplot as plt
 import os
 import pickle
 
+DATA_NORAD_ID_EXIST = 'sandbox-repo/Backend/data/processed/norad_id_exists.txt'
+DATA_NORAD_ID_TABLE ='sandbox-repo/Backend/data/processed/norad_id_table.csv'
+DATA_TLE_TXT = "sandbox-repo/Backend/data/unprocessed/tle2025.txt"
+DATA_NORAD_ID_MATCH = "sandbox-repo/Backend/data/processed/norad_id_match_satcat.txt"
 # Removing unecessary data
 df_satcat = pd.read_csv('sandbox-repo/Backend/data/unprocessed/satcat.csv')
 # print(df_satcat.head())
@@ -30,14 +34,14 @@ print(df_satcat_2025_operational.count())
 
 norad_id_exist = set()
 count = 0
-if os.path.exists("sandbox-repo/Backend/data/processed/norad_id_exists.txt"):
+if os.path.exists(DATA_NORAD_ID_EXIST):
     print("File Found") 
-    with open("sandbox-repo/Backend/data/processed/norad_id_exists.txt",'rb') as file:
+    with open(DATA_NORAD_ID_EXIST,'rb') as file:
         print('norad_id_exists.txt found and placing in norad_id_exist variable')
         norad_id_exist = pickle.load(file)
 
 else: 
-    with open("sandbox-repo/Backend/data/unprocessed/tle2025.txt", 'r') as file:
+    with open(DATA_TLE_TXT, 'r') as file:
         for line in file:
             if(line[0] =='1'):
                 count += 1
@@ -45,7 +49,7 @@ else:
                 norad_id_exist.add(norad_id) # norad_id
                 if count % 1000000 == 0:
                     print(count , len(norad_id_exist))
-    with open("sandbox-repo/Backend/data/processed/norad_id_exists.txt", 'wb') as file_d:
+    with open(DATA_NORAD_ID_EXIST, 'wb') as file_d:
         pickle.dump(norad_id_exist, file_d)
         file_d.close()
     print("processed to norad_id_exists.txt.")
@@ -64,6 +68,6 @@ norad_id_set = set(norad_id_nums)
 norad_id_set = {str(x).strip() for x in norad_id_set}
 norad_id_match_satcat = df_satcat_2025_operational[df_satcat_2025_operational['Satcat'].isin(norad_id_set)] 
 print(len(norad_id_match_satcat))
-with open("sandbox-repo/Backend/data/processed/norad_id_match_satcat.txt", 'wb') as file_d:
+with open(DATA_NORAD_ID_MATCH, 'wb') as file_d:
     pickle.dump(norad_id_match_satcat, file_d)
     file_d.close()

@@ -1,6 +1,9 @@
 import pandas as pd
 import os 
 import pickle
+DATA_NORAD_ID_EXIST = 'sandbox-repo/Backend/data/processed/norad_id_exists.txt'
+DATA_NORAD_ID_TABLE ='sandbox-repo/Backend/data/processed/norad_id_table.csv'
+DATA_TLE_TXT = "sandbox-repo/Backend/data/unprocessed/tle2025.txt"
 norad_id_table_list=[]
 norad_id = None
 TLE1 = None
@@ -9,20 +12,20 @@ timeStamp = None
 currID = None
 count=0
 df = pd.DataFrame(columns=["norad_id", "time_stamp", "TLE1", "TLE2"])
-if os.path.exists("sandbox-repo/Backend/data/processed/norad_id_table.csv"):
+if os.path.exists(DATA_NORAD_ID_TABLE):
     print("File norad table found")
-    df = pd.read_csv('sandbox-repo/Backend/data/processed/norad_id_table.csv')
+    df = pd.read_csv(DATA_NORAD_ID_TABLE)
 else: 
-    if not os.path.exists("sandbox-repo/Backend/data/processed/norad_id_exists.txt"):
+    if not os.path.exists(DATA_NORAD_ID_EXIST):
         raise FileNotFoundError('File norad_id_exists.txt is missing')
     print('Loading norad_id_exists.txt')
-    with open("sandbox-repo/Backend/data/processed/norad_id_exists.txt",'rb') as file:
+    with open(DATA_NORAD_ID_EXIST,'rb') as file:
         data = pickle.load(file)
     print('norad_id_match_satcat.txt found and placed in norad_id_match_satcat variable')
     norad_id_match_satcat={str(x).strip() for x in data}
 
     print('Parsing through tle2025 file and matching norad ids')
-    with open("sandbox-repo/Backend/data/unprocessed/tle2025.txt", 'r') as file:
+    with open(DATA_TLE_TXT, 'r') as file:
         for line in file:
             count += 1
             line = line.strip()
@@ -46,6 +49,6 @@ else:
             if count % 1000000 == 0:
                 print(count)
     df = pd.DataFrame(norad_id_table_list)
-    df.to_csv('sandbox-repo/Backend/data/processed/norad_id_table.csv', index=False)
+    df.to_csv(DATA_NORAD_ID_TABLE, index=False)
     print("processed to norad_id_table.csv.")
 
