@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import os
 import pickle
 DATA_SITES = 'sandbox-repo/Backend/data/unprocessed/sites.csv'
-DATA_SITES_TABLE = 'sandbox-repo/Backend/data/unprocessed/launch_sites_table.csv'
+DATA_SITES_TABLE = 'sandbox-repo/Backend/data/processed/launch_sites_table.csv'
 # Removing unecessary data
 if os.path.exists(DATA_SITES_TABLE):
     print('data sites table already exist in: ', DATA_SITES_TABLE)
