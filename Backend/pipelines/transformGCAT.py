@@ -6,7 +6,7 @@ import os
 import pickle
 
 DATA_NORAD_ID_EXIST = 'sandbox-repo/Backend/data/processed/norad_id_exists.txt'
-DATA_NORAD_ID_TABLE ='sandbox-repo/Backend/data/processed/norad_id_table.csv'
+DATA_SATELLITES_ID_TABLE ='sandbox-repo/Backend/data/processed/satellites_table.csv'
 DATA_TLE_TXT = "sandbox-repo/Backend/data/unprocessed/tle2025.txt"
 DATA_NORAD_ID_MATCH = "sandbox-repo/Backend/data/processed/norad_id_match_satcat.txt"
 # Removing unecessary data
@@ -68,6 +68,12 @@ norad_id_set = set(norad_id_nums)
 norad_id_set = {str(x).strip() for x in norad_id_set}
 norad_id_match_satcat = df_satcat_2025_operational[df_satcat_2025_operational['Satcat'].isin(norad_id_set)] 
 print(len(norad_id_match_satcat))
-with open(DATA_NORAD_ID_MATCH, 'wb') as file_d:
-    pickle.dump(norad_id_match_satcat, file_d)
-    file_d.close()
+
+df_satcat_2025_operational = df_satcat_2025_operational[df_satcat_2025_operational['Satcat'].isin(norad_id_set)] 
+df_satcat_2025_operational.to_csv(DATA_SATELLITES_ID_TABLE, index=False)
+if os.path.exists(DATA_NORAD_ID_MATCH):
+    print("File Found") 
+else: 
+    with open(DATA_NORAD_ID_MATCH, 'wb') as file_d:
+        pickle.dump(norad_id_match_satcat, file_d)
+        file_d.close()
